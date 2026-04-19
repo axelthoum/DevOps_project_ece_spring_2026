@@ -1,0 +1,58 @@
+---
+- hosts: localhost
+  become: true
+  connection: local
+
+  tasks:
+    - name: Install required packages
+      yum:
+        name:
+          - curl
+          - gcc-c++
+          - make
+        state: present
+
+    - name: Add NodeSource repository
+      shell: curl -fsSL https://rpm.nodesource.com/setup_20.x | bash -
+      args:
+        creates: /etc/yum.repos.d/nodesource-el8.repo
+
+    - name: Install Node.js
+      yum:
+        name: nodejs
+        state: present
+
+    - name: Install Redis
+      yum:
+        name: redis
+        state: present
+
+    - name: Start and enable Redis
+      systemd:
+        name: redis
+        state: started
+        enabled: true
+
+    - name: Install app dependencies
+      command: npm install
+      args:
+        chdir: /home/vagrant/webapp
+
+    - name: Start the application
+      shell: nohup node /home/vagrant/webapp/src/index.js &
+      async: 10
+      poll: 0
+
+    - name: Wait for app to start
+      pause:
+        seconds: 3
+
+    - name: Health check
+      uri:
+        url: http://localhost:3000/health
+        status_code: 200
+      register: health_result
+
+    - name: Show health check result
+      debug:
+        msg: "Health check: {{ health_result.json }}"
