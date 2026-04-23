@@ -116,17 +116,17 @@ cd webapp
 npm test
 ```
 
-> 📸 **Capture à ajouter :** `image/01-tests-passing.png` — sortie terminal montrant les 9 tests qui passent.
+**Sortie terminal montrant les 9 tests qui passent :**
 
-> 📸 **Capture à ajouter :** `image/02-app-homepage.png` — la page d'accueil dans le navigateur à l'adresse `http://localhost:3000`.
+![Tests qui passent](image/01-tests-passing.jpg)
 
-> 📸 **Capture à ajouter :** `image/03-app-health.png` — l'endpoint health à l'adresse `http://localhost:3000/health`.
+**Page d'accueil de l'application :**
 
-![Tests qui passent](image/01-tests-passing.png)
+![Page d'accueil](image/02-app-homepage.jpg)
 
-![Page d'accueil](image/02-app-homepage.png)
+**Endpoint health :**
 
-![Endpoint health](image/03-app-health.png)
+![Endpoint health](image/03-app-health.jpg)
 
 ---
 
@@ -143,9 +143,9 @@ Le pipeline est défini dans [`.github/workflows/ci.yml`](.github/workflows/ci.y
 3. Installation des dépendances (`npm install`)
 4. Exécution de la suite de tests complète (`npm test`)
 
-> 📸 **Capture à ajouter :** `image/04-github-actions.png` — l'onglet Actions sur GitHub montrant un pipeline réussi (coche verte).
+**Pipeline GitHub Actions exécuté avec succès :**
 
-![Pipeline GitHub Actions](image/04-github-actions.png)
+![Pipeline GitHub Actions](image/04-github-actions.jpg)
 
 ---
 
@@ -190,17 +190,17 @@ vagrant destroy -f   # Détruire la VM
 vagrant provision    # Relancer le provisioning
 ```
 
-> 📸 **Capture à ajouter :** `image/05-vagrant-up.png` — terminal montrant la fin de `vagrant up` avec le PLAY RECAP Ansible (11 ok, 0 failed).
+**Provisioning Vagrant terminé avec succès (PLAY RECAP Ansible) :**
 
-> 📸 **Capture à ajouter :** `image/06-vagrant-health-check.png` — sortie de la tâche Ansible "Health check" affichant `{'status': 'ok'}`.
+![Provisioning Vagrant terminé](image/05-vagrant-up.jpg)
 
-> 📸 **Capture à ajouter :** `image/07-app-via-vagrant.png` — l'application tournant dans le navigateur via la VM Vagrant sur le port 3000.
+**Health check Ansible confirmant que l'application répond :**
 
-![Provisioning Vagrant terminé](image/05-vagrant-up.png)
+![Health check Ansible](image/06-vagrant-health-check.jpg)
 
-![Health check Ansible](image/06-vagrant-health-check.png)
+**Application accessible depuis le navigateur via la VM Vagrant :**
 
-![Application via Vagrant](image/07-app-via-vagrant.png)
+![Application via Vagrant](image/07-app-via-vagrant.jpg)
 
 ---
 
@@ -243,21 +243,21 @@ Arrêt et nettoyage :
 docker compose down
 ```
 
-> 📸 **Capture à ajouter :** `image/08-docker-build.png` — terminal montrant un `docker build` réussi.
+**Construction réussie de l'image Docker :**
 
-> 📸 **Capture à ajouter :** `image/09-docker-hub.png` — la page Docker Hub affichant l'image publiée.
+![Docker build](image/08-docker-build.jpg)
 
-> 📸 **Capture à ajouter :** `image/10-docker-compose-ps.png` — `docker compose ps` montrant les deux conteneurs Up.
+**Image publiée sur Docker Hub :**
 
-> 📸 **Capture à ajouter :** `image/11-app-via-docker.png` — l'application tournant dans le navigateur sur le port 3000 via Docker Compose.
+![Docker Hub](image/09-docker-hub.jpg)
 
-![Docker build](image/08-docker-build.png)
+**Conteneurs Docker Compose en cours d'exécution :**
 
-![Docker Hub](image/09-docker-hub.png)
+![Docker Compose en cours](image/10-docker-compose-ps.jpg)
 
-![Docker Compose en cours](image/10-docker-compose-ps.png)
+**Application accessible via Docker Compose :**
 
-![Application via Docker](image/11-app-via-docker.png)
+![Application via Docker](image/11-app-via-docker.jpg)
 
 ---
 
@@ -304,17 +304,17 @@ kubectl delete -f redis-deployment.yaml
 minikube stop
 ```
 
-> 📸 **Capture à ajouter :** `image/12-kubectl-get-pods.png` — `kubectl get pods` montrant les 3 pods à l'état `Running`.
+**Pods Kubernetes en cours d'exécution (1 Redis + 2 replicas webapp) :**
 
-> 📸 **Capture à ajouter :** `image/13-kubectl-get-services.png` — `kubectl get services` affichant les services Redis ClusterIP et webapp NodePort.
+![Pods Kubernetes](image/12-kubectl-get-pods.jpg)
 
-> 📸 **Capture à ajouter :** `image/14-app-via-k8s.png` — l'application tournant dans le navigateur via le tunnel Minikube.
+**Services Kubernetes exposés :**
 
-![Pods Kubernetes](image/12-kubectl-get-pods.png)
+![Services Kubernetes](image/13-kubectl-get-services.jpg)
 
-![Services Kubernetes](image/13-kubectl-get-services.png)
+**Application accessible via le tunnel Minikube :**
 
-![Application via Kubernetes](image/14-app-via-k8s.png)
+![Application via Kubernetes](image/14-app-via-k8s.jpg)
 
 ---
 
