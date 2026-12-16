@@ -1,3 +1,22 @@
+# End-to-end DevOps project: Node.js + Redis, from tests to Kubernetes
+
+**English summary** · Spring 2026 DevOps course, ECE Paris · Axel Thoumyre, Valentine Mellone, Adam Jouini
+
+A small Node.js/Express REST API backed by Redis, taken through the full DevOps lifecycle:
+
+| Stage | What we did | Tools |
+|---|---|---|
+| Application | REST API (`POST /user`, `GET /user/:username`) with a `/health` endpoint | Node.js 20, Express, Redis |
+| Testing | 9 automated tests (5 unit, 4 API) | Mocha, Chai, Chai-HTTP |
+| CI/CD | Test suite runs on every push and pull request, with a Redis service container | GitHub Actions |
+| Infrastructure as Code | Rocky Linux 8 VM provisioned automatically | Vagrant, Ansible |
+| Containerisation | Image published on [Docker Hub](https://hub.docker.com/r/axelthoumyre/devops-webapp), multi-container setup | Docker, Docker Compose |
+| Orchestration | Deployment with 2 replicas, Redis and web services | Kubernetes (Minikube), kubectl |
+
+Screenshots of every stage are in [`image/`](image). The detailed documentation below is in French.
+
+---
+
 # Projet DevOps — Printemps 2026
 
 Un projet DevOps complet couvrant tout le cycle de vie d'une application web : du développement et des tests à l'intégration continue, en passant par l'infrastructure as code, la conteneurisation et l'orchestration avec Kubernetes.
